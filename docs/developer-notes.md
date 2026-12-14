@@ -160,9 +160,27 @@ git push origin v1.0.0
 
 #### Rebuild an existing tag (Force Push)
 
+> Replace v1.0.0 with the actual tag version. Make sure all commits have been pushed to GitHub
+> first so that the tag includes the latest changes.
+
+If there are new commits on `main` since the tag was created, move the tag to the latest commit:
+
 ```bash
 git tag -f v1.0.0 && git push origin v1.0.0 --force
 ```
+
+If the tag already points at the latest commit, the force push does nothing ("Everything
+up-to-date") and the release workflow does not run. Delete the tag on GitHub and push it again
+instead, so GitHub sees a new tag:
+
+```bash
+git push origin :refs/tags/v1.0.0
+git tag -f v1.0.0
+git push origin v1.0.0
+```
+
+The existing GitHub release for the tag is updated with the new build; you do not need to delete
+it first.
 
 ---
 

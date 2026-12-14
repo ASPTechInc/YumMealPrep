@@ -26,7 +26,10 @@ of interest.
 
 - [NovaDesign-app](https://github.com/ASPTechInc/NovaDesign-app) - A Java application that allows
   users to create and share designs for their homes.
-
+  
+- [Oftly](https://github.com/ASPTechInc/Oftly) - An Expo, React Native and TypeScript
+  application for logging recurring symptoms or events.
+  
 - [ResuVue](https://github.com/ASPTechInc/ResuVue) - A smart, simple resume builder powered by
   modern web technology.
 

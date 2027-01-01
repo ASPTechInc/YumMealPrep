@@ -17,10 +17,10 @@ To change a photo, edit its entry (source and file from the Commons page,
 author, licence and spdx), then run both commands. An optional "crop" of
 [left, top, right, bottom] fractions overrides the centred 4:3 crop.
 
-Photos marked "bundled": false are not part of the app. They reach people
+Photos marked "bundled": false are not part of the application. They reach people
 inside a backup file instead (see docs/backup-format.md), so they are not
 downloaded and need no REUSE entry, but they are still credited because the
-app shows them once that backup is imported.
+application shows them once that backup is imported.
 
 Requirements: python3 and Pillow (pip install pillow).
 """
@@ -55,7 +55,7 @@ def credits(manifest):
         "# Photo credits",
         "",
         "The food photos in YumMealPrep come from Wikimedia Commons and are used under the licences",
-        "below. Each was cropped and resized for the app. Tap a link to see the original.",
+        "below. Each was cropped and resized for the application. Tap a link to see the original.",
         "",
     ]
     for key, photo in sorted(manifest.items(), key=lambda kv: label(kv[0]).lower()):

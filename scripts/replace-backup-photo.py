@@ -12,7 +12,7 @@ Usage:
   scripts/replace-backup-photo.py BACKUP NAME PICTURE [options]
 
   BACKUP   the .backup file to change (it is changed in place)
-  NAME     the meal or recipe, as it appears in the app (case does not matter)
+  NAME     the meal or recipe, as it appears in the application (case does not matter)
   PICTURE  the new picture: a .png, .jpg or .webp file
 
 Options:
@@ -35,9 +35,9 @@ Steps to replace a picture:
   2. Run the script as above. It says which entry it changed.
   3. If the photo is from Wikimedia Commons, update its entry in
      scripts/photo-sources.json (source, file, author, licence, spdx) and run
-     `scripts/fetch-photos.py credits`, so the app credits the right person.
+     `scripts/fetch-photos.py credits`, so the application credits the right person.
      Use only CC0, public domain, CC BY or CC BY-SA photos.
-  4. Import the backup in the app with "Replace everything" to check it.
+  4. Import the backup in the application with "Replace everything" to check it.
 
 Requirements: python3 and Pillow (pip install pillow).
 """
@@ -61,7 +61,7 @@ def prepare(path, crop=None):
     if crop:
         left, top, right, bottom = crop
         image = image.crop((round(left * width), round(top * height), round(right * width), round(bottom * height)))
-    # Fill the frame rather than letterbox it, as the app's cards are 4:3.
+    # Fill the frame rather than letterbox it, as the application's cards are 4:3.
     image = ImageOps.fit(image, (WIDTH, HEIGHT), Image.LANCZOS)
     out = io.BytesIO()
     # Saving from a fresh RGB image leaves out EXIF, such as GPS location.
@@ -105,7 +105,7 @@ def main():
     store, item = matches[0]
 
     # Reuse the item's picture name so nothing else has to change. A name
-    # that is not WebP (a photo added in the app is JPEG) gets a new one.
+    # that is not WebP (a photo added in the application is JPEG) gets a new one.
     key = item.get("image") or ""
     if not key.endswith(".webp"):
         key = f"assets/images/{store}/{slug(item['name'])}.webp"

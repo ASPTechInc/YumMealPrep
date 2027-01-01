@@ -1,12 +1,12 @@
 # This file configures the analyser, which statically analyses Dart code to
-# check for errors, warnings, and lints.
+# check for errors, warnings and lints.
 #
 # The issues identified by the analyser are surfaced in the UI of Dart-enabled
 # IDEs (https://dart.dev/tools#ides-and-editors). The analyser can also be
 # invoked from the command line by running `flutter analyze`.
 
-# The following line activates a set of recommended lints for Flutter apps,
-# packages, and plugins designed to encourage good coding practices.
+# The following line activates a set of recommended lints for Flutter applications,
+# packages and plugins designed to encourage good coding practices.
 #
 # To preview the proposed changes: dart fix --dry-run
 # To apply lint: dart fix --apply

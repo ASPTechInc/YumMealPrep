@@ -3,7 +3,7 @@
 
 # Checks that YumMealPrep stays free of non-free and tracking dependencies
 # (so it can be published on F-Droid), is REUSE compliant and has a valid
-# F-Droid recipe. Runs on every push and pull request to main, weekly, and
+# F-Droid recipe. Runs on every push and pull request to main, weekly and
 # on demand.
 # Run the same checks locally with:
 #   flutter build apk --config-only && ./scripts/foss_audit.sh

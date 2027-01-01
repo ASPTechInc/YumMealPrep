@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 #
 # Fails if YumMealPrep depends on proprietary, tracking or network-only
-# libraries. Any of these would stop the app being accepted by F-Droid or
+# libraries. Any of these would stop the application being accepted by F-Droid or
 # break its promise to work offline without tracking.
 #
 # Usage: ./scripts/foss_audit.sh

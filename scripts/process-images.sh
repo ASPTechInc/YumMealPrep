@@ -12,7 +12,7 @@
 #   - Fixes sideways phone photos and strips metadata.
 #   - Skips an image that's already the target size with a #f6f6f6 border. -F forces it to be processed again.
 #   - Writes to ./processed/ with the same folder structure by default. -i overwrites the originals instead, so commit them to git first.
-#   - Logs the file size before and after, and warns when a small source had to be enlarged and may look soft.
+#   - Logs the file size before and after and warns when a small source had to be enlarged and may look soft.
 #
 # #Use WebP for compression. Background-free photos saved 
 # as PNG get bigger. For example, valet-kit-1.png went from 419 KB to 812 KB, 

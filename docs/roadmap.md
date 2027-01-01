@@ -11,12 +11,12 @@ to help with one.
 - **Copy a day or week** of the meal plan to another date.
 - **Scale a recipe** to a different number of servings.
 - **Import recipes** from other open formats, such as the JSON-LD `Recipe` data many recipe
-  websites publish, or exports from other FOSS recipe apps.
-- **Translations**, starting with the app's own text (meals and recipes are your own words).
+  websites publish or exports from other FOSS recipe applications.
+- **Translations**, starting with the application's own text (meals and recipes are your words).
 
 ## Maybe
 
-- Optional sync between your own devices without a central server, for example through a folder
+- Optional sync between your devices without a central server, for example through a folder
   synchronised with Syncthing.
 - Nutrition values typed in as numbers, alongside the label photos.
 - Reminders for planned meals, using local notifications only.

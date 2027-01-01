@@ -1,10 +1,11 @@
-th## Table of Contents
+## Table of Contents
 
 - [Overview](#overview)
 - [Useful commands for developers](#useful-commands-for-developers)
-- [Updating app version notes](#updating-app-version-notes)
+- [Using a different GitHub account from VS Code](#using-a-different-github-account-from-vs-code)
+- [Updating application version notes](#updating-application-version-notes)
 - [Releasing the application notes](#releasing-the-application-notes)
-- [App Icon Generation](#app-icon-generation)
+- [Application Icon Generation](#application-icon-generation)
 - [Test GitHub workflows locally](#test-github-workflows-locally)
 - [Stop tracking files in Git](#stop-tracking-files-in-git)
 - [Enable pre-commit in repository](#enable-pre-commit-in-repository)
@@ -70,9 +71,53 @@ Most of these are also available as `make` targets - run `make help` to list the
 
 ---
 
-## Updating app version notes
+## Using a different GitHub account from VS Code
 
-To update the app to a higher version:
+The GitHub CLI (`gh`) and VS Code store their logins separately, so `gh` and Git can use one account while VS Code
+stays signed in to another.
+
+1. In your browser, sign in to GitHub as the account that has access to this repository. Then log in with `gh` and make
+   Git use that login:
+
+   ```bash
+   gh auth login --hostname github.com --git-protocol https --web
+   gh auth setup-git
+   ```
+
+2. Check the account. The remote should start with `https://github.com/`; with `git@github.com:`, your SSH key decides
+   the account instead.
+
+   ```bash
+   gh auth status
+   git remote -v
+   ```
+
+3. Set the commit author for this repository only, because logging in does not change it:
+
+   ```bash
+   git config user.name "Your Name"
+   git config user.email "you@example.com"
+   ```
+
+If Git still uses the wrong account:
+
+- **VS Code supplies a separate login:** add these to your VS Code _user_ settings (not `.vscode/`) and open a new
+  terminal. Extensions stay signed in.
+
+  ```json
+  "github.gitAuthentication": false,
+  "git.terminalAuthentication": false
+  ```
+
+- **A token overrides `gh`:** if `gh auth status` mentions `GH_TOKEN` or `GITHUB_TOKEN`, run
+  `unset GH_TOKEN GITHUB_TOKEN` and remove it from your shell's startup file.
+- **`gh` has several accounts:** choose one with `gh auth switch --user USERNAME`.
+
+---
+
+## Updating application version notes
+
+To update the application to a higher version:
 
 1. Insert a new entry in the [CHANGELOG.md](/CHANGELOG.md) describing the changes.
 2. Open the [pubspec.yaml](/pubspec.yaml) file and locate the `version:` line (e.g., `version: 1.0.0+1`).
@@ -80,7 +125,7 @@ To update the app to a higher version:
      `versionName`.
    - Increment the build number after the `+` (e.g., `2`) which corresponds to Android's
      `versionCode`.
-     The app reads its version at runtime with `package_info_plus` (shown on the About page), so
+     The application reads its version at runtime with `package_info_plus` (shown on the About page), so
      `pubspec.yaml` is the only place to change it.
 3. Add a store changelog at `fastlane/metadata/android/en-GB/changelogs/<versionCode>.txt`
    (e.g. `2.txt`), keeping it under 500 characters.
@@ -89,7 +134,7 @@ To update the app to a higher version:
 
 ## Releasing the application notes
 
-A keystore stores the cryptographic signing key required for Android production app releases.
+A keystore stores the cryptographic signing key required for Android production application releases.
 
 [android/app/build.gradle.kts](/android/app/build.gradle.kts) signs release builds with the key
 described in `android/app/keystore.properties`. If that file or its `storeFile` is missing, it
@@ -135,8 +180,9 @@ absolute path)._
 
 ### Create environment secrets in GitHub repository
 
-To support automated production builds via GitHub Actions, add the following Repository Secrets in
-GitHub Settings under **Secrets and Variables > Actions**:
+In **Settings --> Environments**, create an environment called `release` and add the following secrets
+to it. Do not add them as repository secrets because the approval described in the next section only
+protects secrets stored in the `release` environment. Their values should match the values used above.
 
 ```txt
 KEY_ALIAS
@@ -146,7 +192,22 @@ KEYSTORE_FILE_NAME
 KEYSTORE_PASSWORD
 ```
 
-### Create app release via Tags
+### Require approval for each release
+
+With this, the signing key cannot be used until a reviewer agrees, even if someone manages to push a tag. In
+**Settings --> Environments --> release**:
+
+1. Tick **Required reviewers**, add yourself (and anyone else who may approve) and save.
+2. Leave **Prevent self-review** off if you are the only maintainer. Otherwise, you could not approve your
+   releases.
+3. Untick **Allow administrators to bypass configured protection rules**.
+4. Under **Deployment branches and tags**, choose **Selected branches and tags** and add a tag rule `v*`.
+
+After you push a version tag, the workflow stops at **Waiting for review**. Open it under **Actions**,
+check that the tag and commit are yours, then choose **Review deployments --> release --> Approve and
+deploy**.
+
+### Create application release via Tags
 
 Push a tag matching the pattern `v*` to the `main` branch. The [release.yml](/.github/workflows/release.yml) workflow will
 automatically build the release APK and bundle, sign them securely and create a new GitHub
@@ -184,7 +245,7 @@ it first.
 
 ---
 
-## App Icon Generation
+## Application Icon Generation
 
 SteerWise uses the `flutter_launcher_icons` package to automatically format and generate launcher
 icons for both Android and iOS. This avoids having to manually resize assets in GIMP or third-party
@@ -192,7 +253,7 @@ image manipulation programs.
 
 ### Automated Launcher Icon Configuration
 
-1. Place your high-resolution app icon source file at `assets/images/app_icon.png`.
+1. Place your high-resolution application icon source file at `assets/images/app_icon.png`.
 2. Ensure the configuration section exists in your [pubspec.yaml](/pubspec.yaml):
    ```yaml
    flutter_launcher_icons:
@@ -390,16 +451,16 @@ Flutter Upgrades: When you run flutter upgrade, Git inside your Flutter SDK fold
 
 ## F-Droid release notes
 
-> Each `.txt` file in `fastlane/metadata/android/en-GB/changelogs/` corresponds to a changelog entry for a specific version code of the SteerWise FOSS app. The maximum supported length for each changelog entry is 500 characters.
+> Each `.txt` file in `fastlane/metadata/android/en-GB/changelogs/` corresponds to a changelog entry for a specific version code of the SteerWise FOSS application. The maximum supported length for each changelog entry is 500 characters.
 
-> **Keep it FOSS:** F-Droid does not accept apps that depend on non-free libraries such as Google
+> **Keep it FOSS:** F-Droid does not accept applications that depend on non-free libraries such as Google
 > Play services, Firebase or Google Maps (the planned map view should use `flutter_map` with
 > OpenStreetMap). Run `make foss-audit` (`./scripts/foss_audit.sh`) and `make reuse-lint` (install respectively with `pipx install reuse` and then run `pipx run reuse lint`) before
 > each release to check the Dart packages, the Android release classpath and the licensing. The
 > [foss_audit.yml](/.github/workflows/foss_audit.yml) workflow runs the same checks, plus
 > `fdroid lint`, on every push and pull request to `main`.
 >
-> Only add artwork, sounds or text you made yourself or whose licence allows it, and record
+> Only add artwork, sounds or text you made yourself or whose licence allows it and record
 > anything from elsewhere in `REUSE.toml` (see the DVSA questions entry).
 
 1. Update the build recipe in [`metadata/com.asptechinc.steerwise.yml`](/metadata/com.asptechinc.steerwise.yml)
@@ -427,7 +488,7 @@ Flutter Upgrades: When you run flutter upgrade, Git inside your Flutter SDK fold
      cd fdroiddata
      cp /path/to/SteerWise/metadata/com.asptechinc.steerwise.yml metadata/
      git add metadata/com.asptechinc.steerwise.yml
-     git commit -m "com.asptechinc.steerwise: new app"
+     git commit -m "com.asptechinc.steerwise: new application"
      git push origin main
      ```
 
@@ -438,7 +499,7 @@ Flutter Upgrades: When you run flutter upgrade, Git inside your Flutter SDK fold
    fdroid lint com.asptechinc.steerwise
    ```
 
-6. Build release version of app for F-Droid distribution:
+6. Build release version of application for F-Droid distribution:
 
    ```bash
    fdroid build com.asptechinc.steerwise
@@ -449,7 +510,7 @@ Flutter Upgrades: When you run flutter upgrade, Git inside your Flutter SDK fold
 
 7. **Open a merge request:**
    - Navigate to the fork on GitLab and click **Create Merge Request**.
-   - Select `RFP` (Request for Packaging) or standard new app template. The F-Droid maintainers and automated CI bots will test building the application and reply directly to the merge request.
+   - Select `RFP` (Request for Packaging) or standard new application template. The F-Droid maintainers and automated CI bots will test building the application and reply directly to the merge request.
 
 ---
 
@@ -504,6 +565,6 @@ git stash pop
 | [Geograph Britain & Ireland](https://www.geograph.org.uk) | CC BY-SA 2.0 | Occasional food shots. |
 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/Main_Page) | CC0, CC BY or CC BY-SA | |
 
-Pixabay, Unsplash, Pexels, Foodiesfeed and Kaboompics are free to use, but they have their own licences rather than Creative Commons. Those licences restrict redistribution, so they don't fit your project's free-licence rule or REUSE compliance. Whichever site you use, check each photo's own licence page, because licences vary from photo to photo on most of these sites.
+Pixabay, Unsplash, Pexels, Foodiesfeed and Kaboompics are free to use, but they have separate licences rather than Creative Commons. Those licences restrict redistribution, so they don't fit your project's free-licence rule or REUSE compliance. Whichever site you use, check each photo's own licence page, because licences vary from photo to photo on most of these sites.
 
 ---

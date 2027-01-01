@@ -1,14 +1,14 @@
 # Contributing to YumMealPrep
 
 Thanks for your interest in contributing to **YumMealPrep**!
-YumMealPrep is a free and open-source (FOSS) meal planner and recipe book, and contributions of all
+YumMealPrep is a free and open-source (FOSS) meal planner and recipe book and contributions of all
 sizes are welcome, from fixing a typo in a sample recipe to building a shopping list.
 
 ---
 
 ## How to Contribute
 
-1. **Fork the repository** to your own GitHub account.
+1. **Fork the repository** to your GitHub account.
 2. **Clone your fork** to your local machine.
 3. **Create a new branch** for your work:
    ```bash
@@ -29,21 +29,21 @@ sizes are welcome, from fixing a typo in a sample recipe to building a shopping 
 
 1. Install the [Flutter SDK](https://docs.flutter.dev/get-started/install) (stable channel; CI
    uses the version in [.github/workflows/ci.yml](.github/workflows/ci.yml)).
-2. Fetch the dependencies and run the app:
+2. Fetch the dependencies and run the application:
    ```bash
    flutter pub get
    flutter run              # on a connected phone or emulator
-   flutter run -d linux     # or as a desktop app
+   flutter run -d linux     # or as a desktop application
    ```
 
-No accounts, API keys or `.env` file are needed. The app creates its database on first run and
+No accounts, API keys or `.env` file are needed. The application creates its database on first run and
 fills it with the sample meals and recipes.
 
 ---
 
 ## Technical Stack
 
-YumMealPrep is a cross-platform Flutter app that works entirely offline:
+YumMealPrep is a cross-platform Flutter application that works entirely offline:
 
 - **Language**: [Dart](https://dart.dev/)
 - **Framework**: [Flutter SDK](https://flutter.dev/), Material 3 widgets
@@ -60,7 +60,7 @@ YumMealPrep is a cross-platform Flutter app that works entirely offline:
 
 ```text
 lib/
-  main.dart              Opens the database, adds sample data, starts the app
+  main.dart              Opens the database, adds sample data, starts the application
   app.dart               MaterialApp and themes
   app_services.dart      AppServices (repositories, images, backup) and AppScope
   models/                Meal, Recipe, PlannedMeal and MealType (plain Dart, immutable)
@@ -89,8 +89,8 @@ repositories) where possible, so it can be tested without building widgets.
   "favourite", "flavourful").
 - **Scope**: Keep each pull request to one feature or bug fix.
 - **Privacy**: Do not add network access, analytics, adverts or non-free dependencies (anything
-  from Firebase or Google Play services, for example). `./scripts/foss_audit.sh` checks this, and
-  CI runs it on every pull request so the app can stay on F-Droid.
+  from Firebase or Google Play services, for example). `./scripts/foss_audit.sh` checks this and
+  CI runs it on every pull request so the application can stay on F-Droid.
 
 The [pre-commit](https://pre-commit.com) hooks in [.pre-commit-config.yaml](.pre-commit-config.yaml)
 run the formatter, import sorter, analyser and FOSS audit for you:
@@ -105,9 +105,9 @@ pre-commit install
 
 ## Updating the sample meals and recipes
 
-The sample data in [assets/data/seed.json](assets/data/seed.json) is added the first time the app
-runs, so new users can see how the app works. Keep it small: at most two meals and two recipes.
-People add their own with the **Add meal** and **Add recipe** buttons, or with **Import data**.
+The sample data in [assets/data/seed.json](assets/data/seed.json) is added the first time the application
+runs, so new users can see how the application works. Keep it small: at most two meals and two recipes.
+People add theirs with the **Add meal** and **Add recipe** buttons or with **Import data**.
 The file is an ordinary backup in the [documented format](docs/backup-format.md). Each meal is
 one entry in the `meals` list and looks like this:
 
@@ -135,8 +135,8 @@ Recipes have `ingredients`, `instructions` (in order), `preparationMinutes`, `co
 - The sample data is added once per `sampleDataVersion`. To give existing users new items,
   increase it; items people have deleted are not added back.
 - The top-level `sideDishes` and `drinks` lists are what the meal form offers on a new install.
-  People change them in the app with **Manage side dishes** and **Manage drinks**, and backups
-  carry them. Recipes with `isSideDish` set, and the side dishes and drinks meals use, are added
+  People change them in the application with **Manage side dishes** and **Manage drinks** and backups
+  carry them. Recipes with `isSideDish` set and the side dishes and drinks meals use are added
   to the lists automatically, so they do not need repeating here.
 
 `test/data/sample_data_test.dart` checks the file, including that every photo exists and is
@@ -144,8 +144,8 @@ credited.
 
 ### Photos
 
-Only the sample data's photos are bundled with the app. The photos for the rest of the catalogue
-are not kept in the project: they travel inside the `.backup` file with the meals and recipes, and
+Only the sample data's photos are bundled with the application. The photos for the rest of the catalogue
+are not kept in the project: they travel inside the `.backup` file with the meals and recipes and
 importing it saves them on the device. Their manifest entries are marked `"bundled": false`, so
 the scripts skip them but still credit them. Every food photo is freely licensed (CC0, public
 domain, CC BY or CC BY-SA) and listed in
@@ -153,10 +153,10 @@ domain, CC BY or CC BY-SA) and listed in
 or change one:
 
 1. Find a photo on [Wikimedia Commons](https://commons.wikimedia.org/) under one of those licences
-   (not "NC" or "ND"), and add or edit its entry in the manifest.
+   (not "NC" or "ND") and add or edit its entry in the manifest.
 2. Run `scripts/fetch-photos.py download` to download it, crop it to 4:3 and convert it to WebP
    with `scripts/process-images.sh`.
-3. Run `scripts/fetch-photos.py credits` to update `assets/images/CREDITS.md` (shown in the app
+3. Run `scripts/fetch-photos.py credits` to update `assets/images/CREDITS.md` (shown in the application
    under **Photo credits**) and `assets/images/REUSE.toml`.
 4. Check with `pipx run reuse lint`. If the photo uses a new licence, add its text with
    `pipx run reuse download <SPDX id>`.
@@ -169,7 +169,7 @@ scripts/replace-backup-photo.py path/to/file.backup "Curry Goat" ~/Downloads/cur
 ```
 
 Keep a copy of the backup first, as it holds the only copy of those photos. Add `--meal` or
-`--recipe` when a meal and a recipe share a name, and `--crop` if the centred crop cuts off the
+`--recipe` when a meal and a recipe share a name and `--crop` if the centred crop cuts off the
 food. Then update the photo's entry in the manifest and run `scripts/fetch-photos.py credits`
 (step 3) so the credits stay right. Run the script with no arguments for all its options.
 
@@ -177,16 +177,16 @@ food. Then update the photo's entry in the manifest and run `scripts/fetch-photo
 
 ## Testing
 
-Please add or update tests when you change the app. There are three kinds:
+Please add or update tests when you change the application. There are three kinds:
 
 - **Unit tests** (`test/data`, `test/models`, `test/services`, `test/utils`) check the logic, such
   as the repositories, search, backups, pictures and PDFs.
 - **Widget tests** (`test/widget`) drive the screens with taps and typing: adding, planning,
   favouriting, editing and deleting. Both kinds use an in-memory database
   (`AppServices.inMemory()`), so they need no device.
-- **Integration tests** (`integration_test/`) run the real app on a phone or emulator, with its
+- **Integration tests** (`integration_test/`) run the real application on a phone or emulator, with its
   real database, file storage and picture processing. On Android they run as instrumentation
-  tests, and CI runs them on an emulator.
+  tests and CI runs them on an emulator.
 
 ```bash
 flutter test                                       # unit and widget tests
@@ -194,19 +194,14 @@ flutter test --coverage                            # with coverage in coverage/l
 flutter test integration_test/app_test.dart -d <device>
 ```
 
-### Store screenshots
+### Screenshots
 
-`integration_test/screenshots_test.dart` takes the screenshots in
-`fastlane/metadata/android/en-GB/images/phoneScreenshots/` from a set of everyday dishes (not
-anyone's personal data). Run it on a phone-sized emulator, light theme, after UI changes:
+After UI changes, `./scripts/take_screenshots.sh` retakes the screenshots of the README and the store
+listing from a set of everyday dishes (not anyone's personal data), in both themes. See
+[Retake the screenshots](README.md#retake-the-screenshots).
 
-```bash
-flutter drive --driver=test_driver/integration_test.dart \
-    --target=integration_test/screenshots_test.dart -d <device>
-```
-
-The driver reduces each screenshot to 256 colours, so they stay under the 600 KB limit for added
-files.
+They are saved as JPEG, so they stay under the 600 KB limit for added files. The older
+`integration_test/screenshots_test.dart` takes only the store pictures, from the same dishes.
 
 ### Flutter version
 

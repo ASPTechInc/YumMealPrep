@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 ASPTechnologies Incorporation
 # SPDX-License-Identifier: MIT
-"""Turn a hand-written YumMealPrep file into a .backup the app can import,
+"""Turn a hand-written YumMealPrep file into a .backup the application can import,
 with its pictures embedded.
 
-The app works offline and never downloads pictures. In a hand-written file,
+The application works offline and never downloads pictures. In a hand-written file,
 an item's "image" (and a meal's "nutritionFactImages") can therefore be:
 
   - a path to a picture on this computer, relative to the file:
         "image": "photos/curry-goat.jpg"
   - a web address, downloaded now by this script:
         "image": "https://upload.wikimedia.org/.../Curry_goat.jpg"
-  - a picture bundled with the app, used as it is:
+  - a picture bundled with the application, used as it is:
         "image": "assets/images/meals/fish-and-chips.webp"
 
-Each picture is prepared the same way the app prepares pictures you add
+Each picture is prepared the same way the application prepares pictures you add
 (at most 1600 pixels, JPEG, no metadata such as location) and embedded
-under "images", named by a hash of its contents like the app's own files.
-A picture that cannot be read is left out with a warning, and the item
-shows the "no picture" placeholder in the app.
+under "images", named by a hash of its contents like the application's own files.
+A picture that cannot be read is left out with a warning and the item
+shows the "no picture" placeholder in the application.
 
 Usage:
   scripts/pack-backup.py my-recipes.json [-o yummealprep-backup-<date>-<time>.backup]
@@ -85,7 +85,7 @@ def main():
         if not isinstance(value, str) or not value:
             return None
         if value.startswith(("assets/", "local:", "data:")):
-            return value  # already something the app understands
+            return value  # already something the application understands
         if value in packed:
             return packed[value]
         try:

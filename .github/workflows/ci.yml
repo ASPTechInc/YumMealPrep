@@ -4,7 +4,7 @@
 # CI means Continuous Integration.
 # This workflow handles the YumMealPrep Flutter/Dart build pipeline: format
 # checks, static analysis, unit and widget tests, end-to-end tests on an
-# Android emulator, and debug builds for Android and Linux.
+# Android emulator and debug builds for Android and Linux.
 #
 # Flutter is pinned to an exact stable release so CI, release builds and
 # F-Droid (metadata/com.asptechinc.yummealprep.yml) all build with the same
@@ -177,5 +177,5 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Build Linux app
+      - name: Build Linux application
         run: flutter build linux --debug

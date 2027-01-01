@@ -1,7 +1,7 @@
 # Photo credits
 
 The food photos in YumMealPrep come from Wikimedia Commons and are used under the licences
-below. Each was cropped and resized for the app. Tap a link to see the original.
+below. Each was cropped and resized for the application. Tap a link to see the original.
 
 - **appetisers (category)**: [Platter.jpg](https://commons.wikimedia.org/wiki/File:Platter.jpg) by ZAC, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
 - **Baked Beans, Bacon & Toast Bread (meal)**: [-2019-11-14 Potato pancake, streaky bacon, beans and toast, Trimingham.JPG](https://commons.wikimedia.org/wiki/File:-2019-11-14_Potato_pancake,_streaky_bacon,_beans_and_toast,_Trimingham.JPG) by Kolforn, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)

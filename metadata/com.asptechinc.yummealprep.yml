@@ -1,5 +1,5 @@
 # F-Droid build recipe for YumMealPrep, kept here so it can be linted in CI
-# (.github/workflows/foss_audit.yml) and copied into fdroiddata when the app
+# (.github/workflows/foss_audit.yml) and copied into fdroiddata when the application
 # is submitted. The store listing text and pictures come from
 # fastlane/metadata/android/.
 # Format: https://f-droid.org/docs/Build_Metadata_Reference/

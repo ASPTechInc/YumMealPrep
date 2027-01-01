@@ -142,9 +142,9 @@ demo clock -e hhmm 1000
 demo battery -e level 100 -e plugged false
 demo network -e wifi show -e level 4 -e fully true
 demo notifications -e visible false
-# Android's notices have an icon there too. They come back after an hour
+# Android's notices have an icon there too. They come back after a week
 device shell cmd notification list | tr -d '\r' | while read -r notice; do
-    device shell "cmd notification snooze --for 3600000 '$notice'" </dev/null >/dev/null
+    device shell "cmd notification snooze --for 604800000 '$notice'" </dev/null >/dev/null
 done
 
 RESULT="it stopped answering"

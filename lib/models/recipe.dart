@@ -64,7 +64,7 @@ class Recipe implements CatalogueItem {
   @override
   final bool isFavourite;
 
-  /// Preparation plus cooking time, or `null` if neither is known.
+  /// Preparation plus cooking time or `null` if neither is known.
   int? get totalMinutes => preparationMinutes == null && cookingMinutes == null
       ? null
       : (preparationMinutes ?? 0) + (cookingMinutes ?? 0);

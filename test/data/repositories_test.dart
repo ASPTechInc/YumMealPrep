@@ -1,8 +1,6 @@
-// Flutter imports:
-import 'package:flutter/material.dart';
-
 // Package imports:
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Project imports:
 import 'package:yummealprep/app_services.dart';
@@ -139,7 +137,7 @@ void main() {
   });
 
   group('MealPlanRepository', () {
-    test('a day can hold several meals, and a meal several days', () async {
+    test('a day can hold several meals and a meal several days', () async {
       final monday = DateTime(2026, 11, 2, 15, 45);
       final tuesday = DateTime(2026, 11, 3);
       await services.mealPlan.add(
@@ -160,7 +158,7 @@ void main() {
 
       final days = groupByDay(await services.mealPlan.getAll());
       final mondayEntries = days[DateTime(2026, 11, 2)]!;
-      // Times are dropped, and each day is ordered by slot.
+      // Times are dropped and each day is ordered by slot.
       expect(mondayEntries.map((entry) => entry.slot), [
         MealType.breakfast,
         MealType.dinner,

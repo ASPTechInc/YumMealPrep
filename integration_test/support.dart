@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sembast/sembast.dart';
 
@@ -9,8 +9,8 @@ import 'package:yummealprep/data/sample_data.dart';
 
 AppServices? _services;
 
-/// Starts the real app on the device, with its real database and picture
-/// storage emptied first so every test begins from a fresh install.
+/// Starts the real application on the device, with its real database and
+/// picture storage emptied first so every test begins from a fresh install.
 Future<AppServices> startApp(
   WidgetTester tester, {
   bool sampleData = true,

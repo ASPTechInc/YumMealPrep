@@ -15,8 +15,8 @@ Future<Set<String>> imagesInUse(DatabaseClient db) async => {
     ...Recipe.fromMap(record.key, record.value).imageSources,
 };
 
-/// Deletes the pictures in [candidates] that the app saved and that no meal
-/// or recipe refers to any more.
+/// Deletes the pictures in [candidates] that the application saved and that no
+/// meal or recipe refers to any more.
 ///
 /// Pictures are stored once and can be shared (see `FileImageStore`), so a
 /// picture is only deleted when nothing uses it, never just because one

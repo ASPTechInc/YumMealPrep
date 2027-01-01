@@ -14,7 +14,7 @@ abstract interface class CatalogueItem {
   /// The text searched when looking for this item.
   Iterable<String> get searchableText;
 
-  /// Every image this item refers to, so pictures the app saved can be
+  /// Every image this item refers to, so pictures the application saved can be
   /// cleaned up when they are no longer used.
   Iterable<String> get imageSources;
 

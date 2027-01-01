@@ -2,7 +2,7 @@ name: yummealprep
 description: >-
   A free and open-source, offline meal planner and digital recipe book.
 
-# The app is distributed as source and through app stores, not pub.dev.
+# The application is distributed as source and through application stores, not pub.dev.
 publish_to: "none"
 
 # version: <build-name>+<build-number>. On Android the build name is the
@@ -20,11 +20,12 @@ dependencies:
     sdk: flutter
   image: ^4.13.1
   intl: ^0.20.3
+  material_ui: ^1.14.0
   package_info_plus: ^10.2.2
   path: ^1.9.1
   path_provider: ^2.1.6
   pdf: ^3.13.1
-  printing: ^5.15.1
+  printing: ^6.0.0
   sembast: ^3.10.1
   sembast_web: ^2.4.7
   table_calendar: ^3.3.0

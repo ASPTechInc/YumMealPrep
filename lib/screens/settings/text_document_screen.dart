@@ -3,17 +3,17 @@ import 'dart:async';
 
 // Flutter imports:
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 // Package imports:
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Shows a bundled text or Markdown document, such as the privacy policy.
 ///
 /// Headings (`#`), bullet points (`-`), paragraphs and links are laid out;
-/// other Markdown is shown as written. This keeps the app free of a Markdown
-/// dependency for a handful of simple documents.
+/// other Markdown is shown as written. This keeps the application free of a
+/// Markdown dependency for a handful of simple documents.
 class TextDocumentScreen extends StatelessWidget {
   const TextDocumentScreen({
     required this.title,

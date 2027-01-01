@@ -1,4 +1,4 @@
-/// Search works on the text the app already stores, so nothing like
+/// Search works on the text the application already stores, so nothing like
 /// Firestore's old `searchKeywords` prefix lists needs to be saved. Text is
 /// normalised the same way on both sides of the comparison:
 /// - lower case, with accents removed ("Sauté" matches "saute")

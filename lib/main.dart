@@ -1,7 +1,9 @@
 // Flutter imports:
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
+// Package imports:
+import 'package:material_ui/material_ui.dart';
 
 // Project imports:
 import 'package:yummealprep/app.dart';
@@ -34,7 +36,7 @@ Future<void> main() async {
   try {
     await SampleData(services.database, services.settings).addIfNeeded();
   } on Object catch (error, stackTrace) {
-    // The app is still usable without the sample meals and recipes.
+    // The application is still usable without the sample meals and recipes.
     FlutterError.reportError(
       FlutterErrorDetails(
         exception: error,

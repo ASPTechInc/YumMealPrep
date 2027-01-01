@@ -100,7 +100,7 @@ void main() {
   );
 
   test(
-    'bundled pictures reach copies of the app that do not have them',
+    'bundled pictures reach copies of the application that do not have them',
     () async {
       const asset = 'assets/images/recipes/lasagne.webp';
       final source = await servicesWithFiles(deviceA);
@@ -164,7 +164,7 @@ void main() {
       }),
     );
 
-    test('are written as a list, each with its own id', () async {
+    test('are written as a list, each with a separate id', () async {
       final services = await AppServices.inMemory();
       await services.meals.save(
         const Meal(id: 'm', name: 'Pelau', type: MealType.lunch),
@@ -257,7 +257,7 @@ void main() {
     await services.close();
   });
 
-  test('restores recipe links, and backups made before them', () async {
+  test('restores recipe links and backups made before them', () async {
     final services = await AppServices.inMemory();
     final backup = utf8.encode(
       jsonEncode({
@@ -280,7 +280,7 @@ void main() {
     );
     await services.backup.restore(backup);
     expect((await services.meals.get('old'))!.recipeIds, isEmpty);
-    // A link to a recipe that is not here is kept, and simply not shown.
+    // A link to a recipe that is not here is kept and simply not shown.
     expect((await services.meals.get('new'))!.recipeIds, [
       'curry',
       'not-in-file',
@@ -348,7 +348,7 @@ void main() {
   });
 
   group('editing a backup', () {
-    test('replaceAll makes the app match the file exactly', () async {
+    test('replaceAll makes the application match the file exactly', () async {
       final services = await AppServices.inMemory();
       const kept = Meal(id: 'kept', name: 'Pelau', type: MealType.lunch);
       const removed = Meal(id: 'gone', name: 'Pizza', type: MealType.dinner);
@@ -441,7 +441,7 @@ void main() {
     'a backup of the sample data gives every item its picture elsewhere',
     () async {
       // Load the sample data on one device and export it, so the backup is
-      // made the same way the app makes one.
+      // made the same way the application makes one.
       final source = await servicesWithFiles(deviceA);
       await SampleData(
         source.database,
@@ -449,8 +449,8 @@ void main() {
       ).addFromJson(File(Constants.seedData).readAsStringSync());
       final backup = await source.backup.export();
 
-      // Restore it in a copy of the app without the bundled pictures, so
-      // they only load if they travelled inside the backup.
+      // Restore it in a copy of the application without the bundled pictures,
+      // so they only load if they travelled inside the backup.
       final target = await servicesWithFiles(deviceB);
       final olderApp = BackupService(
         target.database,
@@ -604,7 +604,8 @@ void main() {
   });
 }
 
-/// The assets of a copy of the app that has none of the bundled pictures.
+/// The assets of a copy of the application that has none of the bundled
+/// pictures.
 class _NoAssets extends AssetBundle {
   @override
   Future<ByteData> load(String key) async =>

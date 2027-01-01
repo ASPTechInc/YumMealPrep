@@ -10,15 +10,15 @@ import 'package:yummealprep/services/image_store_io.dart'
     if (dart.library.js_interop) 'package:yummealprep/services/image_store_web.dart'
     as platform;
 
-/// Saves the pictures people add to meals and recipes, and turns any image
-/// source the app stores into something it can display or print.
+/// Saves the pictures people add to meals and recipes and turns any image
+/// source the application stores into something it can display or print.
 ///
 /// An image source is one of:
 /// - a bundled asset path, such as `assets/images/meals/lunch_lasagne.png`
-/// - `local:images/<file>`, a picture saved in the app's own storage
+/// - `local:images/<file>`, a picture saved in the application's own storage
 /// - a `data:` URI, used where there is no file system (the web build)
 ///
-/// Remote URLs are not supported on purpose: the app works offline and
+/// Remote URLs are not supported on purpose: the application works offline and
 /// does not contact any server.
 abstract class ImageStore {
   /// Opens the store used on this platform.
@@ -34,10 +34,10 @@ abstract class ImageStore {
   /// Deletes a picture this store saved. Other sources are ignored.
   Future<void> delete(String source);
 
-  /// An image provider for a picture this store saved, or `null`.
+  /// An image provider for a picture this store saved or `null`.
   ImageProvider? providerFor(String source);
 
-  /// The bytes of a picture this store saved, or `null`.
+  /// The bytes of a picture this store saved or `null`.
   Future<Uint8List?> readBytes(String source);
 
   // Inline pictures, decoded once. MemoryImage compares its bytes by
@@ -45,7 +45,7 @@ abstract class ImageStore {
   final Map<String, MemoryImage> _inline = {};
   static const int _maxInline = 64;
 
-  /// An image provider for any image source, or `null` if [source] is empty
+  /// An image provider for any image source or `null` if [source] is empty
   /// or cannot be shown.
   ImageProvider? resolve(String? source) {
     if (source == null || source.isEmpty) return null;
@@ -94,7 +94,7 @@ abstract class ImageStore {
 
 /// Keeps pictures inline as `data:` URIs inside the records themselves.
 ///
-/// Used by the web build, which has no file system, and by tests.
+/// Used by the web build, which has no file system and by tests.
 class DataUriImageStore extends ImageStore {
   @override
   Future<String> save(Uint8List bytes, {String extension = 'jpg'}) async {

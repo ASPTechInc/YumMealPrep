@@ -2,8 +2,10 @@
 import 'dart:async';
 
 // Flutter imports:
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
+// Package imports:
+import 'package:material_ui/material_ui.dart';
 
 // Project imports:
 import 'package:yummealprep/app_services.dart';
@@ -15,7 +17,7 @@ import 'package:yummealprep/utils/search.dart';
 import 'package:yummealprep/utils/ui.dart';
 import 'package:yummealprep/widgets/form_fields.dart';
 
-/// Adds a new recipe, or edits [recipe].
+/// Adds a new recipe or edits [recipe].
 class RecipeFormScreen extends StatefulWidget {
   const RecipeFormScreen({this.recipe, this.initialType, super.key});
 
@@ -202,7 +204,7 @@ class _RecipeFormScreenState extends State<RecipeFormScreen> {
           onChanged: _changed,
           child: ListView(
             // Explicit padding replaces the system inset ListView would add
-            // on its own, so add it back to keep the last field clear of
+            // by itself, so add it back to keep the last field clear of
             // the navigation bar.
             padding: EdgeInsets.fromLTRB(
               16,

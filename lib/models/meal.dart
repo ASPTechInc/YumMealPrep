@@ -49,12 +49,12 @@ class Meal implements CatalogueItem {
   final List<String> sideDishes;
 
   /// The ids of the recipes used to make this meal. A recipe that has been
-  /// deleted, or was not in a restored backup, may still be listed, so look
+  /// deleted or was not in a restored backup, may still be listed, so look
   /// each one up before showing it.
   final List<String> recipeIds;
 
   /// An image source understood by `ItemImage`: a bundled asset path, a
-  /// picture saved by the app, or `null` for the placeholder.
+  /// picture saved by the application or `null` for the placeholder.
   @override
   final String? image;
 

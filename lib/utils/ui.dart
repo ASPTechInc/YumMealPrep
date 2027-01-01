@@ -1,5 +1,5 @@
-// Flutter imports:
-import 'package:flutter/material.dart';
+// Package imports:
+import 'package:material_ui/material_ui.dart';
 
 /// Shows a short message at the bottom of the screen.
 void showMessage(BuildContext context, String message) {

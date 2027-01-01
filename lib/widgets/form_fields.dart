@@ -1,8 +1,6 @@
-// Flutter imports:
-import 'package:flutter/material.dart';
-
 // Package imports:
 import 'package:file_picker/file_picker.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Project imports:
 import 'package:yummealprep/app_services.dart';
@@ -12,9 +10,9 @@ import 'package:yummealprep/services/image_processing.dart';
 import 'package:yummealprep/utils/ui.dart';
 import 'package:yummealprep/widgets/item_image.dart';
 
-/// Asks for a picture and saves a copy in the app's own storage, shrunk to
-/// at most [maxImageSide] pixels as a JPEG without its metadata (see
-/// [prepareImage]). Returns the new image source, or `null` if nothing was
+/// Asks for a picture and saves a copy in the application's own storage, shrunk
+/// to at most [maxImageSide] pixels as a JPEG without its metadata (see
+/// [prepareImage]). Returns the new image source or `null` if nothing was
 /// picked.
 Future<String?> pickAndSaveImage(BuildContext context) async {
   final images = AppScope.of(context).images;
@@ -136,7 +134,7 @@ class SideDishesField extends StatelessWidget {
       label: 'Side dishes',
       hint: 'Search or add a side dish',
       // A meal can have sides that are not in the suggestions (typed in
-      // earlier, or from a backup). They still need to be listed so they
+      // earlier or from a backup). They still need to be listed so they
       // can be unticked.
       options: {
         for (final side in {...options, ...selected}) side: side,
@@ -151,8 +149,8 @@ class SideDishesField extends StatelessWidget {
 /// A dropdown that opens a searchable list of meals or recipes, [items], to
 /// link any number of by id.
 ///
-/// Ids in [selectedIds] that are not in [items] (a deleted item, or one a
-/// restored backup did not include) are not shown, and are kept as they
+/// Ids in [selectedIds] that are not in [items] (a deleted item or one a
+/// restored backup did not include) are not shown and are kept as they
 /// are when the selection changes.
 class LinkedItemsField extends StatelessWidget {
   const LinkedItemsField({
@@ -202,7 +200,7 @@ class _PickManyField extends StatelessWidget {
   final List<String> selected;
   final ValueChanged<List<String>> onChanged;
 
-  /// Whether typing a label that is not listed offers to add it, as its own
+  /// Whether typing a label that is not listed offers to add it as a new
   /// value.
   final bool canAddNew;
 

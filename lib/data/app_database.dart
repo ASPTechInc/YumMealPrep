@@ -7,8 +7,8 @@ import 'package:yummealprep/data/database_opener_io.dart'
 
 typedef RecordStore = StoreRef<String, Map<String, Object?>>;
 
-/// The app's local database. Everything is stored on the device using
-/// sembast, a pure-Dart document database, so the app works offline and
+/// The application's local database. Everything is stored on the device using
+/// sembast, a pure-Dart document database, so the application works offline and
 /// needs no account or server.
 class AppDatabase {
   AppDatabase(this.db);
@@ -24,8 +24,8 @@ class AppDatabase {
 
   final Database db;
 
-  /// Opens the database file in the app's private storage (IndexedDB on the
-  /// web).
+  /// Opens the database file in the application's private storage (IndexedDB on
+  /// the web).
   static Future<AppDatabase> open() async =>
       AppDatabase(await platform.openAppDatabase('yummealprep.db'));
 

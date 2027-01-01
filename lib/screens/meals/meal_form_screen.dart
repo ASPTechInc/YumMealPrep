@@ -1,8 +1,8 @@
 // Dart imports:
 import 'dart:async';
 
-// Flutter imports:
-import 'package:flutter/material.dart';
+// Package imports:
+import 'package:material_ui/material_ui.dart';
 
 // Project imports:
 import 'package:yummealprep/app_services.dart';
@@ -16,7 +16,7 @@ import 'package:yummealprep/utils/ui.dart';
 import 'package:yummealprep/widgets/form_fields.dart';
 import 'package:yummealprep/widgets/item_image.dart';
 
-/// Adds a new meal, or edits [meal].
+/// Adds a new meal or edits [meal].
 class MealFormScreen extends StatefulWidget {
   const MealFormScreen({this.meal, this.initialType, super.key});
 
@@ -31,7 +31,7 @@ class _MealFormScreenState extends State<MealFormScreen> {
   final _formKey = GlobalKey<FormState>();
   late final AppServices _services = AppScope.of(context);
   // Subscribed once here rather than in StreamBuilders: the fields sit in a
-  // lazy ListView, so scrolling or the keyboard closing rebuilds them, and
+  // lazy ListView, so scrolling or the keyboard closing rebuilds them and
   // the database streams can only be listened to once.
   final List<StreamSubscription<Object?>> _subscriptions = [];
   List<String> _drinkChoices = const [];
@@ -190,7 +190,7 @@ class _MealFormScreenState extends State<MealFormScreen> {
           onChanged: _changed,
           child: ListView(
             // Explicit padding replaces the system inset ListView would add
-            // on its own, so add it back to keep the last field clear of
+            // by itself, so add it back to keep the last field clear of
             // the navigation bar.
             padding: EdgeInsets.fromLTRB(
               16,

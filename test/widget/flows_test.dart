@@ -1,11 +1,9 @@
 // Dart imports:
 import 'dart:io';
 
-// Flutter imports:
-import 'package:flutter/material.dart';
-
 // Package imports:
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 // Project imports:
@@ -78,7 +76,7 @@ void main() {
     await tester.tap(sides);
     await tester.pumpAndSettle();
 
-    // The list is searchable, and a name that is not listed can be added.
+    // The list is searchable and a name that is not listed can be added.
     await tester.enterText(find.byType(TextField).last, 'cole');
     await tester.pumpAndSettle();
     expect(find.widgetWithText(CheckboxListTile, 'Toast'), findsNothing);

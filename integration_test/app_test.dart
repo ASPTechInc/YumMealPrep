@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:integration_test/integration_test.dart';
@@ -11,8 +11,8 @@ import 'package:yummealprep/services/image_processing.dart';
 
 import 'support.dart';
 
-/// End-to-end tests of the real app on a device or emulator, with the real
-/// database, file storage and image processing.
+/// End-to-end tests of the real application on a device or emulator, with the
+/// real database, file storage and image processing.
 ///
 /// Run: `flutter test integration_test/app_test.dart -d <device>`
 void main() {

@@ -1,12 +1,12 @@
-// Flutter imports:
-import 'package:flutter/material.dart';
+// Package imports:
+import 'package:material_ui/material_ui.dart';
 
 // Project imports:
 import 'package:yummealprep/models/catalogue_item.dart';
 import 'package:yummealprep/widgets/item_image.dart';
 
 /// The layout shared by the meal and recipe screens: a large picture that
-/// collapses into the app bar, the name and type, then [children].
+/// collapses into the application bar, the name and type, then [children].
 class DetailLayout extends StatelessWidget {
   const DetailLayout({
     required this.item,
@@ -26,7 +26,7 @@ class DetailLayout extends StatelessWidget {
     final theme = Theme.of(context);
     return CustomScrollView(
       slivers: [
-        // Round, dark-backed buttons stay readable over any picture, and
+        // Round, dark-backed buttons stay readable over any picture and
         // still look right once the bar has collapsed.
         Theme(
           data: theme.copyWith(
@@ -116,7 +116,7 @@ class ItemMissing extends StatelessWidget {
   );
 }
 
-/// A favourite toggle for the app bar.
+/// A favourite toggle for the application bar.
 class FavouriteButton extends StatelessWidget {
   const FavouriteButton({
     required this.isFavourite,

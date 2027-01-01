@@ -1,12 +1,13 @@
 // Flutter imports:
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 
 // Package imports:
+import 'package:material_ui/material_ui.dart';
 import 'package:pdf/pdf.dart';
 import 'package:printing/printing.dart';
 
-/// Previews a PDF with buttons to print it or share it with another app.
+/// Previews a PDF with buttons to print it or share it with another
+/// application.
 class PdfShareScreen extends StatelessWidget {
   const PdfShareScreen({
     required this.title,

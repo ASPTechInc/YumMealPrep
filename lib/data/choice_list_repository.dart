@@ -32,8 +32,8 @@ enum ChoiceList {
   };
 }
 
-/// One [ChoiceList], kept in the database so it can be edited in the app
-/// and carried in backups.
+/// One [ChoiceList], kept in the database so it can be edited in the
+/// application and carried in backups.
 class ChoiceListRepository {
   ChoiceListRepository(this.database, this.list);
 
@@ -52,7 +52,7 @@ class ChoiceListRepository {
   Future<List<String>> getAll([DatabaseClient? client]) async =>
       _sorted(await _record.get(client ?? _db));
 
-  /// Whether the list has been saved yet. Copies of the app from before
+  /// Whether the list has been saved yet. Copies of the application from before
   /// these lists existed have not saved one.
   Future<bool> exists([DatabaseClient? client]) =>
       _record.exists(client ?? _db);

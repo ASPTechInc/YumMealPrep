@@ -1,5 +1,5 @@
-// Flutter imports:
-import 'package:flutter/material.dart';
+// Package imports:
+import 'package:material_ui/material_ui.dart';
 
 // Project imports:
 import 'package:yummealprep/screens/browse/browse_screen.dart';
@@ -29,7 +29,8 @@ class _HomeShellState extends State<HomeShell> {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      // Back from another tab returns to the planner before leaving the app.
+      // Back from another tab returns to the planner before leaving the
+      // application.
       canPop: _index == 0,
       onPopInvokedWithResult: (didPop, result) {
         if (!didPop) setState(() => _index = 0);

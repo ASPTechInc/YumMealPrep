@@ -1,6 +1,6 @@
 /// Helpers for reading stored maps. Records can come from an older version
-/// of the app or from an edited backup, so missing or mistyped values fall
-/// back to defaults instead of throwing.
+/// of the application or from an edited backup, so missing or mistyped values
+/// fall back to defaults instead of throwing.
 library;
 
 String readString(Object? value) => value is String ? value : '';

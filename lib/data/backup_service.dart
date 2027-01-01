@@ -47,11 +47,11 @@ class BackupSummary {
 
 /// Exports everything to a single JSON file and restores it again.
 ///
-/// Pictures saved by the app and the bundled pictures items use are embedded
-/// in the file, so a backup can be moved to another device, or to a copy of
-/// the app without those bundled pictures, on its own. Backups are plain,
-/// documented JSON (see `docs/backup-format.md`) so your data is never locked
-/// in.
+/// Pictures saved by the application and the bundled pictures items use are
+/// embedded in the file, so a backup can be moved to another device or to a
+/// copy of the application without those bundled pictures, by itself. Backups
+/// are plain, documented JSON (see `docs/backup-format.md`) so your data is
+/// never locked in.
 class BackupService {
   BackupService(this.database, this.images, {AssetBundle? bundle})
     : bundle = bundle ?? rootBundle;
@@ -102,9 +102,9 @@ class BackupService {
     return utf8.encode(const JsonEncoder.withIndent('  ').convert(backup));
   }
 
-  /// Reads a backup without changing anything. Accepts this app's format
-  /// (docs/backup-format.md) and sembast's own export format, as written by
-  /// `exportDatabase` in `package:sembast/utils/sembast_import_export.dart`.
+  /// Reads a backup without changing anything. Accepts this application's
+  /// format (docs/backup-format.md) and sembast's own export format, as written
+  /// by `exportDatabase` in `package:sembast/utils/sembast_import_export.dart`.
   static BackupContents parse(Uint8List bytes) {
     final Map<String, Object?> json;
     try {
@@ -121,7 +121,7 @@ class BackupService {
     if (_readInt(json['version']) > version) {
       throw const BackupFormatException(
         'This backup was made by a newer version of YumMealPrep. '
-        'Update the app and try again.',
+        'Update the application and try again.',
       );
     }
     return BackupContents(
@@ -161,13 +161,13 @@ class BackupService {
     );
   }
 
-  /// Restores a backup made by [export], an edited copy of one, or a sembast
+  /// Restores a backup made by [export], an edited copy of one or a sembast
   /// export.
   ///
-  /// By default items are added, and items with the same id are replaced;
+  /// By default items are added and items with the same id are replaced;
   /// nothing else is removed. With [replaceAll], every meal, recipe and
-  /// planned meal is removed first, so the app ends up matching the file
-  /// exactly. This is how edits such as deleting an item in the file take
+  /// planned meal is removed first, so the application ends up matching the
+  /// file exactly. This is how edits such as deleting an item in the file take
   /// effect.
   Future<BackupSummary> restore(
     Uint8List bytes, {
@@ -180,8 +180,8 @@ class BackupService {
     for (final entry in contents.images.entries) {
       try {
         final bytes = base64Decode(entry.value);
-        // Bundled pictures are embedded for copies of the app that do not
-        // have them. Where this copy has the picture, keep using it.
+        // Bundled pictures are embedded for copies of the application that do
+        // not have them. Where this copy has the picture, keep using it.
         if (ImageStore.isAsset(entry.key) &&
             await images.load(entry.key, bundle: bundle) != null) {
           continue;
@@ -318,8 +318,8 @@ class BackupService {
     RecordSnapshot<String, Map<String, Object?>> record,
   ) => {'id': record.key, ...record.value};
 
-  /// Reads a list of records, each carrying its own `id`, keyed by that id.
-  /// A record without an id, or with an id already used in the same list,
+  /// Reads a list of records, each carrying its `id`, keyed by that id.
+  /// A record without an id or with an id already used in the same list,
   /// makes the whole file invalid rather than silently dropping data.
   static Map<String, Map<String, Object?>> _records(
     Object? value,
@@ -341,7 +341,7 @@ class BackupService {
       if (records.containsKey(id)) {
         throw BackupFormatException(
           'The id "$id" is used more than once in "$name". '
-          'Each item needs its own id.',
+          'Each item needs a separate id.',
         );
       }
       records[id] = fields;

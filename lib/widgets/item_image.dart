@@ -1,14 +1,14 @@
-// Flutter imports:
-import 'package:flutter/material.dart';
+// Package imports:
+import 'package:material_ui/material_ui.dart';
 
 // Project imports:
 import 'package:yummealprep/app_services.dart';
 
 /// Shows a meal or recipe picture from any stored image source.
 ///
-/// Pictures are optional. When there is none, or it cannot be loaded (a
-/// missing file, an unreadable or damaged picture, or a source the app does
-/// not support such as a web address), a "no picture" placeholder is shown
+/// Pictures are optional. When there is none or it cannot be loaded (a
+/// missing file, an unreadable or damaged picture or a source the application
+/// does not support such as a web address), a "no picture" placeholder is shown
 /// instead. The placeholder is drawn rather than loaded, so it is sharp at
 /// any size and matches the light or dark theme.
 class ItemImage extends StatelessWidget {

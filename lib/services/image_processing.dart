@@ -7,8 +7,8 @@ import 'package:image/image.dart' as img;
 /// A picture ready to be stored.
 typedef PreparedImage = ({Uint8List bytes, String extension});
 
-/// The longest side, in pixels, of a picture added in the app. Large enough
-/// for the full-width header on a high-resolution phone.
+/// The longest side, in pixels, of a picture added in the application. Large
+/// enough for the full-width header on a high-resolution phone.
 const int maxImageSide = 1600;
 
 const int _jpegQuality = 85;
@@ -16,13 +16,13 @@ const int _jpegQuality = 85;
 /// Shrinks a picked photo to at most [maxImageSide] pixels on its longest
 /// side and re-encodes it as JPEG.
 ///
-/// This keeps the app's storage and exported `.backup` files small (a
+/// This keeps the application's storage and exported `.backup` files small (a
 /// 12-megapixel phone photo goes from several megabytes to a few hundred
-/// kilobytes), turns the photo the right way up, and drops its EXIF
+/// kilobytes), turns the photo the right way up and drops its EXIF
 /// metadata, such as the location it was taken. Runs in a background
-/// isolate so the app stays responsive.
+/// isolate so the application stays responsive.
 ///
-/// Formats the app cannot decode (such as HEIC) are kept as they are.
+/// Formats the application cannot decode (such as HEIC) are kept as they are.
 Future<PreparedImage> prepareImage(
   Uint8List bytes, {
   required String extension,

@@ -18,14 +18,14 @@ Future<ImageStore> openImageStore() async {
   return FileImageStore(supportDirectory);
 }
 
-/// Saves pictures as files in the app's private support directory.
+/// Saves pictures as files in the application's private support directory.
 ///
 /// Sources are stored relative to that directory (`local:images/<file>`)
 /// because the absolute path can change, for example when iOS moves the
-/// app's container during an update.
+/// application's container during an update.
 ///
 /// Each file is named after a hash of its contents, so the same picture is
-/// only ever stored once. Importing the same `.backup` twice, or using one
+/// only ever stored once. Importing the same `.backup` twice or using one
 /// photo for two meals, reuses the existing file.
 class FileImageStore extends ImageStore {
   FileImageStore(this.rootDirectory);

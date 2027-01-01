@@ -1,5 +1,5 @@
-// Flutter imports:
-import 'package:flutter/material.dart';
+// Package imports:
+import 'package:material_ui/material_ui.dart';
 
 // Project imports:
 import 'package:yummealprep/models/meal.dart';
@@ -16,8 +16,8 @@ Future<void> openMeal(BuildContext context, String mealId) =>
 Future<void> openRecipe(BuildContext context, String recipeId) =>
     _push<void>(context, RecipeDetailsScreen(recipeId: recipeId));
 
-/// Opens the meal form to add a meal, or to edit [meal]. Completes with the
-/// id of the saved meal, or `null` if the form was closed without saving.
+/// Opens the meal form to add a meal or to edit [meal]. Completes with the
+/// id of the saved meal or `null` if the form was closed without saving.
 Future<String?> openMealForm(
   BuildContext context, {
   Meal? meal,
@@ -28,7 +28,7 @@ Future<String?> openMealForm(
   fullscreenDialog: true,
 );
 
-/// Opens the recipe form to add a recipe, or to edit [recipe].
+/// Opens the recipe form to add a recipe or to edit [recipe].
 Future<String?> openRecipeForm(
   BuildContext context, {
   Recipe? recipe,

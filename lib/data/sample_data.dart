@@ -16,12 +16,12 @@ import 'package:yummealprep/models/meal.dart';
 import 'package:yummealprep/models/recipe.dart';
 import 'package:yummealprep/utils/constants.dart';
 
-/// Adds the bundled sample meals and recipes the first time the app runs,
-/// so a new cook book is not empty.
+/// Adds the bundled sample meals and recipes the first time the application
+/// runs, so a new cook book is not empty.
 ///
 /// The sample data is an ordinary backup file (see docs/backup-format.md)
 /// with a `sampleDataVersion`. It is added once per version: anything you
-/// delete stays deleted, and your own changes are never overwritten.
+/// delete stays deleted and your changes are never overwritten.
 ///
 /// It also holds the side dish and drink lists the meal form starts with.
 class SampleData {
@@ -79,8 +79,8 @@ class SampleData {
     });
   }
 
-  /// Copies of the app from before the side dish and drink lists existed
-  /// already have their sample data, so start their lists here from the
+  /// Copies of the application from before the side dish and drink lists
+  /// existed already have their sample data, so start their lists here from the
   /// sample lists and every name their meals and recipes already use.
   Future<void> _startMissingChoices(
     Transaction transaction,

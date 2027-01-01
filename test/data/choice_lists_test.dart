@@ -39,7 +39,7 @@ void main() {
     'drinks': ?drinks,
   });
 
-  test('names are kept once, ignoring case, and listed A to Z', () async {
+  test('names are kept once, ignoring case and listed A to Z', () async {
     await services.sideDishes.add(['Toast', 'coleslaw', ' ', 'Coleslaw']);
     await services.sideDishes.add(['TOAST', 'Baked Beans']);
     expect(await services.sideDishes.getAll(), [
@@ -127,7 +127,7 @@ void main() {
     });
 
     test('an older install builds its lists from what it has', () async {
-      // Sample data added before the lists existed, then a meal of its own.
+      // Sample data added before the lists existed, then a separate meal.
       await services.settings.setSeedVersion(1);
       await services.database.db.transaction((transaction) async {
         await services.meals.store
@@ -150,7 +150,7 @@ void main() {
       expect(await services.drinks.getAll(), ['Sorrel', 'Water']);
     });
 
-    test('lists edited in the app are left alone', () async {
+    test('lists edited in the application are left alone', () async {
       final sample = SampleData(services.database, services.settings);
       await sample.addFromJson(sampleJson(sides: ['Toast']));
       await services.sideDishes.remove('Toast');
@@ -160,7 +160,7 @@ void main() {
   });
 
   group('backups', () {
-    test('carry the lists to another copy of the app', () async {
+    test('carry the lists to another copy of the application', () async {
       await services.sideDishes.add(['Toast']);
       await services.drinks.add(['Water']);
       final backup = await services.backup.export();

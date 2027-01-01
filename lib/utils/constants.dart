@@ -3,7 +3,7 @@ abstract final class Constants {
   static const String developer = 'ASPTechnologies Incorporation';
   static const String firstYear = '2022';
 
-  // Links. Everything else the app shows is bundled and works offline.
+  // Links. Everything else the application shows is bundled and works offline.
   static const String sourceCodeUrl =
       'https://github.com/ASPTechInc/YumMealPrep';
   static const String issuesUrl = '$sourceCodeUrl/issues/new/choose';

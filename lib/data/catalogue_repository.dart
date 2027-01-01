@@ -24,7 +24,7 @@ abstract class CatalogueRepository<T extends CatalogueItem> {
   /// Every item, sorted by name, updated whenever anything changes.
   Stream<List<T>> watchAll() => store.query().onSnapshots(db).map(_toItems);
 
-  /// One item, or `null` once it has been deleted.
+  /// One item or `null` once it has been deleted.
   Stream<T?> watch(String id) => store
       .record(id)
       .onSnapshot(db)
@@ -37,7 +37,7 @@ abstract class CatalogueRepository<T extends CatalogueItem> {
     return value == null ? null : fromMap(id, value);
   }
 
-  /// Adds [item], or replaces the stored item with the same id. Pictures the
+  /// Adds [item] or replaces the stored item with the same id. Pictures the
   /// previous version used are deleted once nothing else uses them.
   Future<void> save(T item) async {
     final previous = await get(item.id);
@@ -71,7 +71,7 @@ abstract class CatalogueRepository<T extends CatalogueItem> {
 int compareByName(CatalogueItem a, CatalogueItem b) =>
     a.name.toLowerCase().compareTo(b.name.toLowerCase());
 
-/// Narrows [items] down to one [type], to favourites, and to those that
+/// Narrows [items] down to one [type], to favourites and to those that
 /// match a search [query]. Order is kept.
 List<T> filterItems<T extends CatalogueItem>(
   Iterable<T> items, {

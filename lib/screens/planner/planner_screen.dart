@@ -2,12 +2,12 @@
 import 'dart:async';
 
 // Flutter imports:
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
 // Package imports:
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 // Project imports:
@@ -16,6 +16,7 @@ import 'package:yummealprep/data/meal_plan_repository.dart';
 import 'package:yummealprep/models/meal.dart';
 import 'package:yummealprep/models/planned_meal.dart';
 import 'package:yummealprep/screens/navigation.dart';
+import 'package:yummealprep/screens/planner/calendar_header.dart';
 import 'package:yummealprep/screens/planner/plan_meal_sheet.dart';
 import 'package:yummealprep/screens/settings/app_drawer.dart';
 import 'package:yummealprep/utils/dates.dart';
@@ -32,12 +33,23 @@ class PlannerScreen extends StatefulWidget {
 }
 
 class _PlannerScreenState extends State<PlannerScreen> {
-  // Read each time, so the planner moves on if the app stays open past
+  // Read each time, so the planner moves on if the application stays open past
   // midnight.
   DateTime get _today => dateOnly(DateTime.now());
   late DateTime _selectedDay = _today;
   late DateTime _focusedDay = _today;
   CalendarFormat _format = CalendarFormat.twoWeeks;
+
+  // From the biggest view to the smallest, as table_calendar expects.
+  static const _formats = {
+    CalendarFormat.month: 'Month',
+    CalendarFormat.twoWeeks: '2 weeks',
+    CalendarFormat.week: 'Week',
+  };
+  static const _pageTurn = Duration(milliseconds: 300);
+
+  // Turns the calendar's pages. The calendar creates and disposes of it.
+  PageController? _calendarPages;
 
   final List<StreamSubscription<Object?>> _subscriptions = [];
   Map<DateTime, List<PlannedMeal>> _plan = const {};
@@ -256,81 +268,94 @@ class _PlannerScreenState extends State<PlannerScreen> {
         children: [
           // Holding a day starts the drag through onDayLongPressed. The
           // calendar's long press then owns the pointer, so its page swipes
-          // stay still, and this listener follows the finger.
+          // stay still and this listener follows the finger.
           Listener(
             onPointerMove: dragFrom == null ? null : _dragOver,
             onPointerUp: dragFrom == null ? null : (_) => _endDrag(),
             onPointerCancel: dragFrom == null ? null : (_) => _cancelDrag(),
-            child: TableCalendar<PlannedMeal>(
-              firstDay: firstPlannerDay(_today),
-              lastDay: lastPlannableDay(_today),
-              focusedDay: _focusedDay,
-              currentDay: _today,
-              calendarFormat: _format,
-              startingDayOfWeek: StartingDayOfWeek.monday,
-              availableCalendarFormats: const {
-                CalendarFormat.month: 'Month',
-                CalendarFormat.twoWeeks: '2 weeks',
-                CalendarFormat.week: 'Week',
-              },
-              selectedDayPredicate: (day) => isSameDay(day, _selectedDay),
-              eventLoader: _entriesFor,
-              onDaySelected: (selected, focused) => setState(() {
-                _selectedDay = dateOnly(selected);
-                _focusedDay = focused;
-              }),
-              onDayLongPressed: _startDrag,
-              onFormatChanged: (format) => setState(() => _format = format),
-              onPageChanged: (focused) => _focusedDay = focused,
-              headerStyle: HeaderStyle(
-                // Label the button with the current view, not the next one.
-                formatButtonShowsNext: false,
-                formatButtonDecoration: BoxDecoration(
-                  border: Border.all(color: colours.outline),
-                  borderRadius: BorderRadius.circular(16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                CalendarHeader(
+                  focusedDay: _focusedDay,
+                  format: _format,
+                  formats: _formats,
+                  onPrevious: () => _calendarPages?.previousPage(
+                    duration: _pageTurn,
+                    curve: Curves.easeOut,
+                  ),
+                  onNext: () => _calendarPages?.nextPage(
+                    duration: _pageTurn,
+                    curve: Curves.easeOut,
+                  ),
+                  onFormatChanged: (format) => setState(() => _format = format),
                 ),
-              ),
-              calendarStyle: CalendarStyle(
-                outsideDaysVisible: false,
-                todayDecoration: BoxDecoration(
-                  color: colours.primaryContainer,
-                  shape: BoxShape.circle,
-                ),
-                todayTextStyle: TextStyle(color: colours.onPrimaryContainer),
-                selectedDecoration: BoxDecoration(
-                  color: colours.primary,
-                  shape: BoxShape.circle,
-                ),
-                selectedTextStyle: TextStyle(color: colours.onPrimary),
-              ),
-              calendarBuilders: CalendarBuilders(
-                markerBuilder: (context, day, events) =>
-                    events.isEmpty ? null : _DayMarkers(entries: events),
-                // Called for every day cell, so it also tags each cell with
-                // its day for _dayAt. Ranges are not used otherwise.
-                rangeHighlightBuilder: (context, day, _) {
-                  final date = dateOnly(day);
-                  final highlighted =
-                      date == dragFrom || dragTargets.contains(date);
-                  return Positioned.fill(
-                    child: _DayCell(
-                      day: date,
-                      cells: _dayCells,
-                      child: highlighted
-                          ? Container(
-                              margin: const EdgeInsets.all(2),
-                              decoration: BoxDecoration(
-                                color: date == dragFrom
-                                    ? colours.primaryContainer
-                                    : colours.secondaryContainer,
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            )
-                          : null,
+                TableCalendar<PlannedMeal>(
+                  firstDay: firstPlannerDay(_today),
+                  lastDay: lastPlannableDay(_today),
+                  focusedDay: _focusedDay,
+                  currentDay: _today,
+                  calendarFormat: _format,
+                  startingDayOfWeek: StartingDayOfWeek.monday,
+                  availableCalendarFormats: _formats,
+                  headerVisible: false,
+                  onCalendarCreated: (pages) => _calendarPages = pages,
+                  selectedDayPredicate: (day) => isSameDay(day, _selectedDay),
+                  eventLoader: _entriesFor,
+                  onDaySelected: (selected, focused) => setState(() {
+                    _selectedDay = dateOnly(selected);
+                    _focusedDay = focused;
+                  }),
+                  onDayLongPressed: _startDrag,
+                  onFormatChanged: (format) => setState(() => _format = format),
+                  // Rebuilds so that the header shows the new month.
+                  onPageChanged: (focused) =>
+                      setState(() => _focusedDay = focused),
+                  calendarStyle: CalendarStyle(
+                    outsideDaysVisible: false,
+                    todayDecoration: BoxDecoration(
+                      color: colours.primaryContainer,
+                      shape: BoxShape.circle,
                     ),
-                  );
-                },
-              ),
+                    todayTextStyle: TextStyle(
+                      color: colours.onPrimaryContainer,
+                    ),
+                    selectedDecoration: BoxDecoration(
+                      color: colours.primary,
+                      shape: BoxShape.circle,
+                    ),
+                    selectedTextStyle: TextStyle(color: colours.onPrimary),
+                  ),
+                  calendarBuilders: CalendarBuilders(
+                    markerBuilder: (context, day, events) =>
+                        events.isEmpty ? null : _DayMarkers(entries: events),
+                    // Called for every day cell, so it also tags each cell with
+                    // its day for _dayAt. Ranges are not used otherwise.
+                    rangeHighlightBuilder: (context, day, _) {
+                      final date = dateOnly(day);
+                      final highlighted =
+                          date == dragFrom || dragTargets.contains(date);
+                      return Positioned.fill(
+                        child: _DayCell(
+                          day: date,
+                          cells: _dayCells,
+                          child: highlighted
+                              ? Container(
+                                  margin: const EdgeInsets.all(2),
+                                  decoration: BoxDecoration(
+                                    color: date == dragFrom
+                                        ? colours.primaryContainer
+                                        : colours.secondaryContainer,
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                )
+                              : null,
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
             ),
           ),
           const Divider(height: 1),

@@ -1,5 +1,5 @@
-// Flutter imports:
-import 'package:flutter/material.dart';
+// Package imports:
+import 'package:material_ui/material_ui.dart';
 
 // Project imports:
 import 'package:yummealprep/app_services.dart';
@@ -31,7 +31,7 @@ class YumMealPrepApp extends StatelessWidget {
   }
 }
 
-/// Shown instead of the app if its data cannot be opened.
+/// Shown instead of the application if its data cannot be opened.
 class StartupErrorApp extends StatelessWidget {
   const StartupErrorApp({required this.error, super.key});
 

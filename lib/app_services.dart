@@ -12,7 +12,7 @@ import 'package:yummealprep/data/recipe_repository.dart';
 import 'package:yummealprep/data/settings_repository.dart';
 import 'package:yummealprep/services/image_store.dart';
 
-/// Everything the screens need to read and change the app's data.
+/// Everything the screens need to read and change the application's data.
 class AppServices {
   AppServices({
     required this.database,
@@ -54,7 +54,8 @@ class AppServices {
     );
   }
 
-  /// Deletes the pictures in [sources] that the app saved and nothing uses.
+  /// Deletes the pictures in [sources] that the application saved and nothing
+  /// uses.
   Future<void> deleteUnusedImages(Iterable<String> sources) =>
       references.deleteUnusedImages(database.db, images, sources);
 
